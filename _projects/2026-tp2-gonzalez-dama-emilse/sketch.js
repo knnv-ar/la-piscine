@@ -25,7 +25,7 @@ let piedraElegida = -1;
 
 async function setup() {
   let canvas = createCanvas(700, 500);
- 
+  canvas.parent('div-sketch');
 
   // Cargamos la canción de fondo
   cancion = createAudio("sonido/digitalis.mp3");
