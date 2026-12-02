@@ -11,7 +11,8 @@ let golpeActivado= false ;
 
 
 async function setup() {
-  createCanvas(500, 500);
+ let canvas = createCanvas(500, 500);
+  canvas.parent('div-sketch');
   
   videoBase = createVideo("videos/base.mp4");
   videoBase.size(width, height);
@@ -74,7 +75,7 @@ function reproducirVideoGolpe() {
   push() 
 
   noFill()
-  stroke (150)
+  stroke (0)
   strokeWeight (2)
   translate(centroGolpeX, centroGolpeY);
    scale (0.4)
