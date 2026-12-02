@@ -1,0 +1,70 @@
+---
+author: Celeste Aquino
+title: "I W4nt T0 B3 L1k3 YoU"
+date: 2026-12-02
+year: 2026
+cuatrimestre: segundo cuatrimestre
+thumbnail: thumbnail.webp
+license: CC-BY-SA-4.0
+dependencies:
+  - p5.v2.3.3
+  - p5.sound.v2.3.3
+---
+
+<div id="div-sketch">
+  <script type="text/javascript" src="sketch.js"></script>
+</div>
+
+<Language code="es">
+Aplicación interactiva en p5.js que simula una terminal de computadora intentando construir un ser humano parte por parte (pelo, manos, ojos, rostro) al ritmo de una canción. Cuanto más interactúa la persona con la pantalla, más errores aparecen, hasta que el sistema colapsa y se reinicia.
+
+**Desarrollo técnico, estético y conceptual**
+
+_Técnico._ Programé la obra en p5.js. Un array de eventos con tiempos se activa según `song.time()`: en cada momento de la canción se agrega un mensaje de terminal y un GIF (pelo, manos, ojos y rostros). Cada GIF lo dibujo en un buffer de baja resolución, lo convierto píxel por píxel a verde monocromático y lo amplío sin suavizado. Con `mousePressed`, `mouseDragged` y `mouseMoved` sumo errores que se ven como sacudidas de pantalla, interferencias, bloques de corrupción y mensajes de falla cada vez más graves. Cuando los errores superan un límite, o termina la canción, el sistema colapsa, muestra una pantalla de error y se reinicia.
+
+_Estético._ Elegí una estética de terminal antigua: tipografía de computadora, líneas de barrido y verde fósforo sobre negro. Quise que el código y los mensajes del sistema fueran parte de la imagen. El título, con números en lugar de letras, refuerza que quien habla es una máquina.
+
+_Conceptual._ La obra se inspira en la canción "Like You" de Anathema-000, cuya letra expresa el deseo de una inteligencia artificial de tener un cuerpo humano y sentir lo que siente un humano, y luego se vuelve reproche. Según la descripción del tema, la voz es robótica: fue creada con Vocaloid y modificada para hacerla más grave. En mi obra, la máquina intenta construir un humano parte por parte, en el mismo orden de la canción, pero la replicación falla. Me interesó el lugar de la persona que usa la aplicación: al ver que su computadora empieza a fallar, intenta arreglarla, y cada intento produce más errores hasta el colapso. La máquina no logra ser humana, pero la persona sí vive algo muy humano: la desesperación ante la falla.
+
+Relacioné la obra con el texto de Inke Arns, _El código como acto de habla performativo_. Los mensajes como "ADDING HAIR... SUCCESS" los leí como enunciados que dicen y hacen al mismo tiempo, es decir, como actos de habla hechos con código. Arns explica, siguiendo a Austin, que estos actos también pueden fracasar, y mi obra muestra ese fracaso con "HUMAN REPLICATION FAILED". Además, Arns plantea que el código afecta y moviliza a quienes lo usan: en mi obra los mensajes de error provocan una reacción en la persona, y esa reacción aumenta los errores.
+
+También la relacioné con el texto de Christiane Fricke, _Nuevos medios_. Tomé como referentes a Nam June Paik y Wolf Vostell, que intervinieron televisores y distorsionaron la imagen electrónica, y a Stelarc, que plantea el cuerpo humano como una estructura obsoleta que la tecnología debe reforzar. Mi obra invierte esa idea: es la máquina la que desea el cuerpo.
+
+**Bibliografía**
+
+- ARNS, Inke. (2005). _"El código como acto de habla performativo"_. Artnodes, julio de 2005. Barcelona: FUOC. ISSN 1695-5951.
+- FRICKE, Christiane. (1999). _"Nuevos medios"_. En Ingo F. Walther (ed.), _Arte del siglo XX_, vol. II. Colonia: Taschen.
+- ANATHEMA-000. (2026). _"Like You"_ [canción]. Publicada el 12 de abril de 2026.
+- Material de terceros: los GIFs de pelo, manos, ojos y rostros no son de mi autoría. Los obtuve de Pinterest y desconozco a sus autores originales.
+
+**Breve biografía**
+
+Celeste Aquino. Artista y estudiante de Artes Multimediales.
+</Language>
+
+<Language code="en">
+Interactive p5.js application that simulates a computer terminal trying to build a human being piece by piece (hair, hands, eyes, face) in time with a song. The more the person interacts with the screen, the more errors appear, until the system collapses and restarts.
+
+**Technical, aesthetic, and conceptual development**
+
+_Technical._ I programmed the piece in p5.js. An array of timed events is triggered by `song.time()`: at each moment of the song, a terminal message and a GIF (hair, hands, eyes and faces) are added. I draw each GIF into a low-resolution buffer, convert it pixel by pixel to monochrome green and scale it up without smoothing. With `mousePressed`, `mouseDragged` and `mouseMoved` I add errors that show up as screen shaking, interference, corruption blocks and increasingly serious failure messages. When the errors pass a limit, or the song ends, the system collapses, shows an error screen and restarts.
+
+_Aesthetic._ I chose the look of an old computer terminal: computer typeface, scanlines and phosphor green on black. I wanted the code and the system messages to be part of the image. The title, with numbers in place of letters, reinforces that the one speaking is a machine.
+
+_Conceptual._ The piece is inspired by the song "Like You" by Anathema-000, whose lyrics express an artificial intelligence's wish to have a human body and feel what a human feels, and later turn into reproach. According to the song's description, the voice is robotic: it was created with Vocaloid and modified to make it deeper. In my piece, the machine tries to build a human piece by piece, in the same order as the song, but the replication fails. I was interested in the position of the person using the application: when they see their computer start to fail, they try to fix it, and every attempt produces more errors until the collapse. The machine cannot become human, but the person does go through something very human: desperation in the face of failure.
+
+I related the piece to Inke Arns's text, _Code as Performative Speech Act_. I read messages such as "ADDING HAIR... SUCCESS" as statements that say and do at the same time, that is, speech acts made with code. Arns explains, following Austin, that these acts can also fail, and my piece shows that failure with "HUMAN REPLICATION FAILED". Arns also argues that code affects and mobilizes those who use it: in my piece the error messages provoke a reaction in the person, and that reaction increases the errors.
+
+I also related it to Christiane Fricke's text, _New Media_. I took as references Nam June Paik and Wolf Vostell, who intervened in television sets and distorted the electronic image, and Stelarc, who proposes the human body as an obsolete structure that technology should reinforce. My piece inverts that idea: it is the machine that desires the body.
+
+**Bibliography**
+
+- ARNS, Inke. (2005). _"Code as Performative Speech Act" (original title: "El código como acto de habla performativo")_. Artnodes, July 2005. Barcelona: FUOC. ISSN 1695-5951.
+- FRICKE, Christiane. (1999). _"New Media" (original title: "Nuevos medios")_. In Ingo F. Walther (ed.), _Art of the 20th Century_, vol. II. Cologne: Taschen.
+- ANATHEMA-000. (2026). _"Like You"_ [song]. Released on April 12, 2026.
+- Third-party material: the GIFs of hair, hands, eyes and faces are not my own work. I obtained them from Pinterest and I do not know their original authors.
+
+**Brief resume**
+
+Celeste Aquino. Artist and student of Multimedia Arts.
+</Language>
