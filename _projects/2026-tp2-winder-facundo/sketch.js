@@ -11,66 +11,111 @@ let Obras = [];
 let ImagenActual = 0;
 let Estado = 0;
 let imagenesCargadas = false;
+let errorCarga = false;
+
+
+// CARGA DE IMÁGENES
 
 async function CargarImagenes() {
-//Obras
+
+  // Obras
   Obras[0] = {
-    original: await loadImage("imagenes/arte/comediante.jpeg"),
+    original: await loadImage("./imagenes/arte/comediante.jpeg"),
     nombre: "Comediante"
   };
 
   Obras[1] = {
-    original: await loadImage("imagenes/arte/lafuente.jpeg"),
-    nombre: "Lafuente"
+    original: await loadImage("./imagenes/arte/lafuente.jpeg"),
+    nombre: "La Fuente"
   };
 
   Obras[2] = {
-    original: await loadImage("imagenes/arte/popart.jpg"),
+    original: await loadImage("./imagenes/arte/popart.jpg"),
     nombre: "Pop Art"
   };
 
-  //Meme
-  Meme1 = await loadImage("imagenes/retoque/memesorprendido.png");
-  Meme2 = await loadImage("imagenes/retoque/negrosorprendido.png");
-  Meme3 = await loadImage("imagenes/retoque/anteojos.png");
-  Meme4 = await loadImage("imagenes/retoque/riendoMeme.png");
-  Meme5 = await loadImage("imagenes/retoque/monomeme.png");
+  // Memes
+  Meme1 = await loadImage("./imagenes/retoque/memesorprendido.png");
+  Meme2 = await loadImage("./imagenes/retoque/negrosorprendido.png");
+  Meme3 = await loadImage("./imagenes/retoque/anteojos.png");
+  Meme4 = await loadImage("./imagenes/retoque/riendomeme.png");
+  Meme5 = await loadImage("./imagenes/retoque/monomeme.png");
 
-  //Artistas
-  Artista1 = await loadImage("imagenes/artistas/maurizzioc.png");
-  Artista2 = await loadImage("imagenes/artistas/marcel_duchamp.png");
+  // Artistas
+  Artista1 = await loadImage("./imagenes/artistas/maurizzioc.png");
+  Artista2 = await loadImage("./imagenes/artistas/marcel_duchamp.png");
 
-  //Fondos
-  FondoBanana = await loadImage("imagenes/fondos/comediante.jpg");
+  // Fondos
+  FondoBanana = await loadImage("./imagenes/fondos/comediante.jpg");
 
   imagenesCargadas = true;
 }
 
 
-  function setup() {
-  let canvas = createCanvas(1000, 1000); 
-  canvas.parent('div-sketch'); 
-  createCanvas(1000, 1000);
+// SETUP
+
+async function setup() {
+
+  let canvas = createCanvas(1000, 1000);
+  canvas.parent('div-sketch');
+
   frameRate(30);
 
-  CargarImagenes();
+  background(220);
+  fill(0);
+  textSize(30);
+  textAlign(CENTER, CENTER);
+  text("Cargando imágenes...", width / 2, height / 2);
+
+  try {
+    await CargarImagenes();
+  } catch (error) {
+    console.error("Error al cargar las imágenes:", error);
+    errorCarga = true;
+  }
 }
+
+
+// DRAW
 
 function draw() {
 
-  if (!imagenesCargadas) {
+  background(220);
+
+  // Error de carga
+  if (errorCarga) {
+    fill(0);
+    noStroke();
+    textSize(30);
+    textAlign(CENTER, CENTER);
+    text("Error al cargar las imágenes", width / 2, height / 2);
     return;
   }
 
-  background(220);
+  // Espera de carga
+  if (!imagenesCargadas) {
+    fill(0);
+    noStroke();
+    textSize(30);
+    textAlign(CENTER, CENTER);
+    text("Cargando imágenes...", width / 2, height / 2);
+    return;
+  }
 
   // ESTADO 0: INICIO
 
   if (Estado == 0) {
 
+    fill(0);
+    noStroke();
     textSize(30);
-    textAlign(CENTER);
-    text("Presiona cualquier tecla para comenzar", 500, 500);
+    textAlign(CENTER, CENTER);
+
+    text(
+      "Presiona cualquier tecla para comenzar",
+      500,
+      500
+    );
 
   }
 
@@ -85,18 +130,20 @@ function draw() {
     } else {
       image(Obras[ImagenActual].original, 300, 300);
     }
+
   }
 
   // ESTADO 2: FINAL
 
   else if (Estado == 2) {
 
+    fill(0);
+    noStroke();
     textSize(30);
-    textAlign(CENTER);
+    textAlign(CENTER, CENTER);
     text("Gracias por ver", 500, 500);
 
   }
-
 }
 
 
@@ -113,21 +160,16 @@ function keyPressed() {
     Estado = 1;
     ElegirObra();
 
-  }
-
-  else if (Estado == 1) {
+  } else if (Estado == 1) {
 
     Estado = 2;
 
-  }
-
-  else if (Estado == 2) {
+  } else if (Estado == 2) {
 
     Estado = 0;
     ImagenActual = 0;
 
   }
-
 }
 
 
@@ -140,15 +182,12 @@ function mousePressed() {
   }
 
   if (Estado == 1) {
-
     ElegirObra();
-
   }
-
 }
 
 
-// SELECCION ALEATORIA
+// SELECCIÓN ALEATORIA
 
 function ElegirObra() {
 
@@ -157,31 +196,39 @@ function ElegirObra() {
 }
 
 
-// FUNCION PARA RETOCAR LAS OBRAS
+// FUNCIÓN PARA RETOCAR LAS OBRAS
 
 function RetocarObra() {
 
+  push();
+
+  // RETOQUES DE COMEDIANTE
+
   if (ImagenActual == 0) {
 
-    // RETOQUES DE COMEDIANTE
-    push();
     push();
 
     tint(random(180, 255), random(0, 220), 0);
     image(FondoBanana, 0, 0);
 
     pop();
-    strokeWeight(5);
 
-    push();
+    // Líneas verticales
+
+    stroke(0);
+    strokeWeight(5);
 
     for (let i = 0; i < 70; i++) {
       line(10 + i * 15, 0, 10 + i * 15, 1000);
     }
 
-    pop();
+    // Números
+
     push();
 
+    fill(0);
+    noStroke();
+    textAlign(LEFT, BASELINE);
     textSize(60);
     text("6", 65, 160);
 
@@ -192,52 +239,68 @@ function RetocarObra() {
     }
 
     pop();
+
+    // Memes y artista
+
     push();
+
     translate(850, 700);
     rotate(PI / 6);
     image(Meme1, 0, 0);
+
     pop();
+
     image(Meme2, 0, 500);
     image(Artista1, 500, 80);
     image(Meme3, 545, 179);
+
+    // Título
+
+    noStroke();
     textSize(80);
-    textAlign(CENTER);
+    textAlign(CENTER, BASELINE);
     fill(200, 200, 0);
     text("El Comediante", 300, 100);
-    push();
 
-    pop();
-    pop();
   }
 
+  // RETOQUES DE LA FUENTE
 
   else if (ImagenActual == 1) {
 
-    // RETOQUES DE LAFUENTE
+    noStroke();
     fill(random(50, 200));
     rect(0, 0, 1000, 1000);
+
     textSize(50);
+    textAlign(LEFT, BASELINE);
+    fill(255);
     stroke(0);
     strokeWeight(3);
     text("La Fuente", 200, 100);
+
     image(Meme4, 0, 500);
     image(Artista2, 680, 70);
     image(Meme5, 500, 600);
-    push();
+
     textSize(30);
-    textAlign(CENTER);
+    textAlign(CENTER, BASELINE);
     text("Aceptan cualquier cosa ¿No?", 400, 200);
-    pop();
+
   }
 
+  // RETOQUES DE POP ART
+
   else if (ImagenActual == 2) {
-    // RETOQUES DE POP ART
-    push();
+
+    noStroke();
     fill(255, 20, 147);
     rect(0, 0, 1000, 1000);
-    noStroke();
+
+    // Rectángulos aleatorios
 
     for (let i = 0; i < 30; i++) {
+
       let x = random(-150, 1000);
       let y = random(-150, 1000);
 
@@ -248,16 +311,21 @@ function RetocarObra() {
       );
 
       rect(x, y, 300, 300);
-      textSize(100);
-      textAlign(CENTER);
-      stroke(0);
-      strokeWeight(15);
 
-      fill(random(255), random(255), random(255));
-      text("PoP ArT", 500, 150);
     }
 
-    pop();
+    // Título
+
+    textSize(100);
+    textAlign(CENTER, BASELINE);
+    stroke(0);
+    strokeWeight(15);
+
+    fill(random(255), random(255), random(255));
+    text("PoP ArT", 500, 150);
+
   }
+
+  pop();
 
 }
