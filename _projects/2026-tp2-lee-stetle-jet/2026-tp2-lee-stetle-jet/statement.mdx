@@ -1,0 +1,68 @@
+---
+author: Stetle Jet Lee
+title: Eco de Red
+date: 2026-11-25
+year: 2026
+cuatrimestre: segundo cuatrimestre
+thumbnail: thumbnail.webp
+license: CC-BY-SA-4.0
+dependencies:
+- p5.v2.3.3
+- p5.sound
+---
+
+<div id="div-sketch">
+  <script type="text/javascript" src="sketch.js"></script>
+</div>
+
+<Language code="es">
+Eco de Red es una aplicación audiovisual interactiva de net.art desarrollada en p5.js sobre un lienzo de 800 × 600 píxeles. A partir del clic del usuario, el programa activa una pista sonora en bucle e inserta y acumula frases breves en el espacio digital, construyendo una composición textual cambiante que puede borrarse al pulsar la barra espaciadora.
+
+**Desarrollo técnico, estético y conceptual**
+
+En lo técnico, la aplicación utiliza un array (`frases`) con enunciados breves y otro array (`huellas`) para almacenar cada aparición en pantalla junto con su posición, tamaño y tono de gris, además de cargar de forma asíncrona el archivo de audio (`beezkneez.mp3`) mediante `loadSound()`. El código organiza el dibujo mediante la función de usuario `dibujarHuella()` y responde a eventos interactivos con `mousePressed()` (para iniciar el audio en bucle y agregar elementos) y `keyPressed()` (para vaciar el array y reiniciar el lienzo al presionar la barra espaciadora), trabajando con texto, sonido y estructuras de datos.
+
+En lo estético, la obra adopta una visual minimalista y tipográfica con fuente monoespaciada sobre fondo claro acompañada por una atmósfera sonora continua, evocando la estética de la red, las terminales de texto y el archivo digital. Esta economía visual dialoga con prácticas de net.art y arte conceptual vinculadas al lenguaje, la circulación de mensajes y la intervención del usuario en entornos digitales, tomando como referencia estética y conceptual el trabajo con texto, sistemas y participación del público en el arte en red y la gráfica digital (como Vera Molnár en su rigor sistemático y Lilian Schwartz en la exploración experimental del medio computacional).
+
+A nivel conceptual, la pieza reflexiona sobre la acumulación, el rastro y la fugacidad de los mensajes en internet: cada clic deja una marca visible sobre un fondo sonoro persistente, mientras que una sola pulsación de teclado borra el conjunto. Esto se vincula con Lev Manovich (*El lenguaje de los nuevos medios de comunicación*, 2001), en particular con la idea de la variabilidad y la naturaleza modular y programable de los objetos digitales, y con Arlindo Machado (*Arte e mídia*, 2007), al pensar los medios digitales no como meros soportes neutros sino como espacios de inscripción, reconfiguración y circulación simbólica.
+
+**Créditos y licencia**
+
+- **Audio (`beezkneez.mp3`):** *"Beez Kneez"* por **1000 Handz** (1000Handz.com / Free Music Archive), bajo licencia **CC BY 4.0** (Attribution 4.0 International).
+- **Licencia de la obra:** CC-BY-SA-4.0.
+
+**Bibliografía**
+
+- MACHADO, Arlindo. (2007). *"Arte e mídia"*.
+- MANOVICH, Lev. (2001). *"El lenguaje de los nuevos medios de comunicación"*.
+
+**Breve biografía**
+
+Stetle J. Lee es un estudiante de arte, músico amateur y modelo nacido en Corea del Sur y radicado en Buenos Aires, y simplemente una persona con muchas ambiciones. Antes de venirse a vivir en Buenos Aires, también vivió en Los Ángeles y viajó por otros países de Asia.
+</Language>
+
+<Language code="en">
+Eco de Red is an interactive audiovisual net.art application developed in p5.js on an 800 × 600 pixel canvas. Upon the user's click, the program triggers a looping soundtrack and inserts and accumulates short phrases in digital space, building a shifting textual composition that can be cleared by pressing the spacebar.
+
+**Technical, aesthetic, and conceptual development**
+
+Technically, the application uses an array (`frases`) containing brief statements and another array (`huellas`) to store each on-screen appearance along with its position, size, and shade of gray, while asynchronously loading the audio file (`beezkneez.mp3`) via `loadSound()`. The code organizes drawing through the user-defined function `dibujarHuella()` and responds to interactive events with `mousePressed()` (to start the looping audio and add elements) and `keyPressed()` (to empty the array and reset the canvas when pressing the spacebar), working with text, sound, and data structures.
+
+Aesthetically, the work adopts a minimalist, typographic visual style with a monospaced font on a light background paired with a continuous soundscape, evoking the aesthetics of the web, text terminals, and the digital archive. This visual economy dialogues with net.art and conceptual art practices linked to language, message circulation, and user intervention in digital environments, taking as aesthetic and conceptual references work with text, systems, and audience participation in network art and digital graphics (such as Vera Molnár in her systematic rigor and Lilian Schwartz in her experimental exploration of the computational medium).
+
+Conceptually, the piece reflects on the accumulation, trace, and transience of messages on the internet: each click leaves a visible mark over a persistent sonic backdrop, while a single keystroke clears the whole set. This connects with Lev Manovich (*The Language of New Media*, 2001), particularly the idea of variability and the modular, programmable nature of digital objects, and with Arlindo Machado (*Arte e mídia*, 2007), in thinking of digital media not as mere neutral supports but as spaces of inscription, reconfiguration, and symbolic circulation.
+
+**Credits and license**
+
+- **Audio (`beezkneez.mp3`):** *"Beez Kneez"* by **1000 Handz** (1000Handz.com / Free Music Archive), licensed under **CC BY 4.0** (Attribution 4.0 International).
+- **Work license:** CC-BY-SA-4.0.
+
+**Bibliography**
+
+- MACHADO, Arlindo. (2007). *"Arte e mídia"*.
+- MANOVICH, Lev. (2001). *"The Language of New Media"*.
+
+**Brief resume**
+
+Stetle J. Lee is an art student, amateur musician, and model born in South Korea and based in Buenos Aires, and simply a person with many ambitions. Before moving to Buenos Aires, they also lived in Los Angeles and traveled across other countries in Asia.
+</Language>
