@@ -46,7 +46,7 @@ async function CargarImagenes() {
   imagenesCargadas = true;
 }
 
-function setup() {
+
   function setup() {
   let canvas = createCanvas(1000, 1000); 
   canvas.parent('div-sketch'); 
