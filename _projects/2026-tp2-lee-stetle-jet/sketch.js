@@ -8,9 +8,15 @@ let frases = [
 
 let huellas = [];
 let indiceFrase = 0;
+let musica;
+let musicaIniciada = false;
 
-function setup() {
-  createCanvas(800, 600);
+async function setup() {
+  let canvas = createCanvas(800, 600);
+  if (document.getElementById("div-sketch")) {
+    canvas.parent("div-sketch");
+  }
+  musica = await loadSound("beezkneez.mp3");
   textFont("monospace");
   textAlign(CENTER, CENTER);
 }
@@ -23,7 +29,7 @@ function draw() {
   text("Click the screen to see the messages / Press the space key to delete all", width / 2, 35);
 
   for (let i = 0; i < huellas.length; i++) {
-    dibujarHuella(huellas[i]); // Función de usuario
+    dibujarHuella(huellas[i]);
   }
 }
 
@@ -37,6 +43,23 @@ function dibujarHuella(item) {
 }
 
 function mousePressed() {
+  if (typeof userStartAudio === "function") {
+    userStartAudio();
+  }
+
+  if (!musicaIniciada && musica) {
+    if (musica.ctx && musica.ctx.state === "suspended") {
+      musica.ctx.resume();
+    }
+    if (typeof musica.loop === "function") {
+      musica.loop(true);
+    }
+    if (typeof musica.play === "function") {
+      musica.play();
+    }
+    musicaIniciada = true;
+  }
+
   let nuevaHuella = {
     texto: frases[indiceFrase],
     x: mouseX,
@@ -50,5 +73,7 @@ function mousePressed() {
 }
 
 function keyPressed() {
-  huellas = [];
+  if (key === " ") {
+    huellas = [];
+  }
 }
