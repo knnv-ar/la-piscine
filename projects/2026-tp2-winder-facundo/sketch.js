@@ -15,33 +15,33 @@ let imagenesCargadas = false;
 async function CargarImagenes() {
 //Obras
   Obras[0] = {
-    original: await loadImage("arte/comediante.jpeg"),
+    original: await loadImage("imagenes/arte/comediante.jpeg"),
     nombre: "Comediante"
   };
 
   Obras[1] = {
-    original: await loadImage("arte/lafuente.jpeg"),
+    original: await loadImage("imagenes/arte/lafuente.jpeg"),
     nombre: "Lafuente"
   };
 
   Obras[2] = {
-    original: await loadImage("arte/popart.jpg"),
+    original: await loadImage("imagenes/arte/popart.jpg"),
     nombre: "Pop Art"
   };
 
   //Meme
-  Meme1 = await loadImage("retoque/memesorprendido.png");
-  Meme2 = await loadImage("retoque/negrosorprendido.png");
-  Meme3 = await loadImage("retoque/anteojos.png");
-  Meme4 = await loadImage("retoque/riendoMeme.png");
-  Meme5 = await loadImage("retoque/monomeme.png");
+  Meme1 = await loadImage("imagenes/retoque/memesorprendido.png");
+  Meme2 = await loadImage("imagenes/retoque/negrosorprendido.png");
+  Meme3 = await loadImage("imagenes/retoque/anteojos.png");
+  Meme4 = await loadImage("imagenes/retoque/riendoMeme.png");
+  Meme5 = await loadImage("imagenes/retoque/monomeme.png");
 
   //Artistas
-  Artista1 = await loadImage("artistas/maurizzioc.png");
-  Artista2 = await loadImage("artistas/marcel_duchamp.png");
+  Artista1 = await loadImage("imagenes/artistas/maurizzioc.png");
+  Artista2 = await loadImage("imagenes/artistas/marcel_duchamp.png");
 
   //Fondos
-  FondoBanana = await loadImage("fondos/comediante.jpg");
+  FondoBanana = await loadImage("imagenes/fondos/comediante.jpg");
 
   imagenesCargadas = true;
 }
