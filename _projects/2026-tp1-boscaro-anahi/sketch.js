@@ -2,6 +2,7 @@ let y = 128;
 function setup() {
   let canvas = createCanvas(512, 512);
   canvas.parent('div-sketch');
+  splineProperty('ends', EXCLUDE);
   
 background(0); }
 
@@ -37,27 +38,27 @@ push()
     beginShape();
 
 // Hay que repetir el primer y el último punto
-curveVertex(-50, 155);
+splineVertex(-50, 155);
 
-curveVertex(50+ sin(frameCount * 0.03) * 8, 
+splineVertex(50+ sin(frameCount * 0.03) * 8, 
             155+ sin(frameCount * 0.03) * 10);
   
-curveVertex(90 + sin(frameCount * 0.03+0.5) *15, 
+splineVertex(90 + sin(frameCount * 0.03+0.5) *15, 
             135+ sin(frameCount * 0.03+0.5) * 15);
   
-curveVertex(210+ sin(frameCount * 0.2 ) * 10, 
+splineVertex(210+ sin(frameCount * 0.2 ) * 10, 
             165+ sin(frameCount * 0.03 + 1) * 15);
   
-curveVertex(360, 
+splineVertex(360, 
             140+ sin(frameCount * 0.03 + 1.5) * 15);
   
-curveVertex(440,
+splineVertex(440,
             140 + sin(frameCount * 0.04 + 2) * 15);
   
-curveVertex(592, 
+splineVertex(592, 
             160+ sin(frameCount * 0.05 + 2.5) * 15);
 
-curveVertex(512, 160);
+splineVertex(512, 160);
 
 endShape();
 pop()
@@ -71,27 +72,27 @@ pop()
 beginShape();
 
 // Hay que repetir el primer y el último punto
-curveVertex(50, 155);
+splineVertex(50, 155);
 
-curveVertex(-2+ sin(frameCount * 0.03+0.2) *5, 
+splineVertex(-2+ sin(frameCount * 0.03+0.2) *5, 
             155);
     
-curveVertex(50, 
+splineVertex(50, 
             135+ sin(frameCount * 0.05) *8);
     
-curveVertex(210, 
+splineVertex(210, 
             165+ sin(frameCount * 0.05) *15);
     
-curveVertex(360, 
+splineVertex(360, 
             140+ sin(frameCount * 0.03+0.2) *25);
     
-curveVertex(450+sin(frameCount * 0.5) *5, 
+splineVertex(450+sin(frameCount * 0.5) *5, 
             140);
     
-curveVertex(512,
+splineVertex(512,
             130+sin(frameCount * 0.03+0.2) *15);
 
-curveVertex(512, 160);
+splineVertex(512, 160);
 
 endShape();
 pop()
@@ -105,16 +106,16 @@ pop()
 beginShape();
 
 // Hay que repetir el primer y el último punto
-curveVertex(50, 155);
+splineVertex(50, 155);
 
-curveVertex(-2, 155);
-curveVertex(50, 135);
-curveVertex(210, 165);
-curveVertex(360, 140);
-curveVertex(450, 140);
-curveVertex(512, 130);
+splineVertex(-2, 155);
+splineVertex(50, 135);
+splineVertex(210, 165);
+splineVertex(360, 140);
+splineVertex(450, 140);
+splineVertex(512, 130);
 
-curveVertex(512, 160);
+splineVertex(512, 160);
 
 endShape();
 pop()
@@ -132,16 +133,16 @@ for (let i = -3; i <= 2; i += 0.3) {
 
   beginShape();
 
-  curveVertex(50, 155);
+  splineVertex(50, 155);
 
-  curveVertex(-10, 155);
-  curveVertex(50, 135);
-  curveVertex(210, 165+sin(frameCount * 0.05+0.5) *15);
-  curveVertex(360, 140+cos(frameCount * 0.05+0.5) *10);
-  curveVertex(450, 140 + sin(frameCount * 0.05+0.5) *15);
-  curveVertex(550, 73+cos(frameCount * 0.03+0.5)*9);
+  splineVertex(-10, 155);
+  splineVertex(50, 135);
+  splineVertex(210, 165+sin(frameCount * 0.05+0.5) *15);
+  splineVertex(360, 140+cos(frameCount * 0.05+0.5) *10);
+  splineVertex(450, 140 + sin(frameCount * 0.05+0.5) *15);
+  splineVertex(550, 73+cos(frameCount * 0.03+0.5)*9);
 
-  curveVertex(500, 160+sin(frameCount * 0.05+0.5) *15);
+  splineVertex(500, 160+sin(frameCount * 0.05+0.5) *15);
 
   endShape();
 
@@ -161,16 +162,16 @@ for (let i = -3; i <= 2; i += 0.33) {
 
   beginShape();
 
-  curveVertex(50, 155);
+  splineVertex(50, 155);
 
-  curveVertex(-10, 155);
-  curveVertex(50, 135);
-  curveVertex(210, 165+cos(frameCount * 0.05+0.5) *15);
-  curveVertex(360, 140+sin(frameCount * 0.05+0.5) *10);
-  curveVertex(450, 140 + cos(frameCount * 0.05+0.5) *15);
-  curveVertex(550, 73+sin(frameCount * 0.03+0.5)*9);
+  splineVertex(-10, 155);
+  splineVertex(50, 135);
+  splineVertex(210, 165+cos(frameCount * 0.05+0.5) *15);
+  splineVertex(360, 140+sin(frameCount * 0.05+0.5) *10);
+  splineVertex(450, 140 + cos(frameCount * 0.05+0.5) *15);
+  splineVertex(550, 73+sin(frameCount * 0.03+0.5)*9);
 
-  curveVertex(500, 160+cos(frameCount * 0.05+0.5) *15);
+  splineVertex(500, 160+cos(frameCount * 0.05+0.5) *15);
 
   endShape();
 
@@ -187,20 +188,20 @@ for (let i = -15; i <= 10; i +=1.5) {
   rotate(radians(i*sin(frameCount * 0.01)));
   beginShape();
 
-  curveVertex(0, 155);
+  splineVertex(0, 155);
 
-  curveVertex(0, 155+cos(frameCount * 0.05)*5);
-  curveVertex(20, 145);
-  curveVertex(70, 155+sin(frameCount * 0.05)*5);
-  curveVertex(120, 140+cos(frameCount * 0.05)*5);
-  curveVertex(220, 185);
+  splineVertex(0, 155+cos(frameCount * 0.05)*5);
+  splineVertex(20, 145);
+  splineVertex(70, 155+sin(frameCount * 0.05)*5);
+  splineVertex(120, 140+cos(frameCount * 0.05)*5);
+  splineVertex(220, 185);
 
-  curveVertex(300, 170+cos(frameCount * 0.05)*5);
-   curveVertex(360, 200+cos(frameCount * 0.05)*15);
-  curveVertex(480, 220);
-  curveVertex(552,150+cos(frameCount * 0.05)*5);
+  splineVertex(300, 170+cos(frameCount * 0.05)*5);
+   splineVertex(360, 200+cos(frameCount * 0.05)*15);
+  splineVertex(480, 220);
+  splineVertex(552,150+cos(frameCount * 0.05)*5);
 
-  curveVertex(552, 10);
+  splineVertex(552, 10);
 
   endShape(); 
 
@@ -217,20 +218,20 @@ for (let i = -12; i <= 10; i +=1.3) {
   rotate(radians(-6-i*sin(frameCount * 0.015)));
   beginShape();
 
-  curveVertex(0, 155);
+  splineVertex(0, 155);
 
-  curveVertex(0, 155+cos(frameCount * 0.05)*2);
-  curveVertex(20, 145);
-  curveVertex(70, 155+sin(frameCount * 0.05)*3);
-  curveVertex(120, 140+cos(frameCount * 0.05)*2);
-  curveVertex(220, 185);
+  splineVertex(0, 155+cos(frameCount * 0.05)*2);
+  splineVertex(20, 145);
+  splineVertex(70, 155+sin(frameCount * 0.05)*3);
+  splineVertex(120, 140+cos(frameCount * 0.05)*2);
+  splineVertex(220, 185);
 
-  curveVertex(300, 170+cos(frameCount * 0.05)*5);
-   curveVertex(360, 200+cos(frameCount * 0.05));
-  curveVertex(480, 220);
-  curveVertex(552,150-cos(frameCount * 0.05)*5);
+  splineVertex(300, 170+cos(frameCount * 0.05)*5);
+   splineVertex(360, 200+cos(frameCount * 0.05));
+  splineVertex(480, 220);
+  splineVertex(552,150-cos(frameCount * 0.05)*5);
 
-  curveVertex(552, 100);
+  splineVertex(552, 100);
 
   endShape();
 
@@ -246,20 +247,20 @@ for (let i = -4; i <= 10; i += 0.4) {
   rotate(radians(i*-2.2));
   beginShape();
 
-  curveVertex(0, 165);
+  splineVertex(0, 165);
 
- curveVertex(-180 ,  200);
-  curveVertex(-20, 145+sin(frameCount * 0.05+0.7) *12);
-  curveVertex(70, 155+sin(frameCount * 0.03+1) *5);
-  curveVertex(120, 140+sin(frameCount * 0.03+1.5) *10);
-  curveVertex(220, 185+sin(frameCount * 0.05+2) *5);
+ splineVertex(-180 ,  200);
+  splineVertex(-20, 145+sin(frameCount * 0.05+0.7) *12);
+  splineVertex(70, 155+sin(frameCount * 0.03+1) *5);
+  splineVertex(120, 140+sin(frameCount * 0.03+1.5) *10);
+  splineVertex(220, 185+sin(frameCount * 0.05+2) *5);
 
-  curveVertex(300, 170+sin(frameCount * 0.03+2.5) );
-   curveVertex(360, 200+sin(frameCount * 0.05+3) *2);
-  curveVertex(480, 220+sin(frameCount * 0.03+3.5) *5);
-  curveVertex(552,15);
+  splineVertex(300, 170+sin(frameCount * 0.03+2.5) );
+   splineVertex(360, 200+sin(frameCount * 0.05+3) *2);
+  splineVertex(480, 220+sin(frameCount * 0.03+3.5) *5);
+  splineVertex(552,15);
 
-  curveVertex(552, 10 );
+  splineVertex(552, 10 );
 
   endShape();
 
@@ -276,38 +277,38 @@ for (let i = -1; i <= 3; i +=0.4) {
   rotate(radians(i));
   beginShape();
 
-  curveVertex(10, 145);
+  splineVertex(10, 145);
 
-  curveVertex(-10 ,
+  splineVertex(-10 ,
               150+cos(frameCount * 0.02)*8);
   
-  curveVertex(10+sin(frameCount * 0.02+10) *5, 
+  splineVertex(10+sin(frameCount * 0.02+10) *5, 
               135);
 
-  curveVertex(50+sin(frameCount * 0.03+10) *5, 
+  splineVertex(50+sin(frameCount * 0.03+10) *5, 
               150);
 
-  curveVertex(90+sin(frameCount * 0.02+10) *5, 
+  splineVertex(90+sin(frameCount * 0.02+10) *5, 
               135+i+cos(frameCount * 0.03+15) *8);
   
-  curveVertex(120, 
+  splineVertex(120, 
               145+cos(frameCount * 0.05+25) *5);
   
   rotate(radians(2))
  
-  curveVertex(190, 
+  splineVertex(190, 
               135+cos(frameCount * 0.03+10)*10 );
 
-  curveVertex(300, 
+  splineVertex(300, 
               135+cos(frameCount * 0.05)*5 );
 
-    curveVertex(400, 
+    splineVertex(400, 
               155+cos(frameCount * 0.09)*5 );
   
-  curveVertex(600, 
+  splineVertex(600, 
               160+cos(frameCount * 0.03+4)*5 );
 
-  curveVertex(600, 130+cos(frameCount * 0.03+4)*5 );
+  splineVertex(600, 130+cos(frameCount * 0.03+4)*5 );
   endShape();
   pop();
 }
@@ -407,31 +408,31 @@ ellipse(0,0,10,4)
 
 rotate(radians(10))
   beginShape()
-curveVertex(-5,0)
-curveVertex(-5,0)
-curveVertex(3,10)
-curveVertex(0,40)
-curveVertex(10,60)
-curveVertex(10,60)
+splineVertex(-5,0)
+splineVertex(-5,0)
+splineVertex(3,10)
+splineVertex(0,40)
+splineVertex(10,60)
+splineVertex(10,60)
   endShape()
 
 
   beginShape()
-curveVertex(5,0)
-curveVertex(5,0)
-curveVertex(7,10)
-curveVertex(28,40)
-curveVertex(30,55)
-curveVertex(30,55)
+splineVertex(5,0)
+splineVertex(5,0)
+splineVertex(7,10)
+splineVertex(28,40)
+splineVertex(30,55)
+splineVertex(30,55)
   endShape()
 
 
   beginShape()
-curveVertex(10,60)
-curveVertex(10,60)
-curveVertex(20,61)
-curveVertex(30,55)
-curveVertex(30,55)
+splineVertex(10,60)
+splineVertex(10,60)
+splineVertex(20,61)
+splineVertex(30,55)
+splineVertex(30,55)
   endShape()
   
 pop()
@@ -451,11 +452,11 @@ line(-7,3,15,25)
 line(7,-4,25,13)
   
   beginShape()
-curveVertex(15,25)
-curveVertex(15,25)
-curveVertex(23,22)
-curveVertex(25,13)
-curveVertex(25,13)
+splineVertex(15,25)
+splineVertex(15,25)
+splineVertex(23,22)
+splineVertex(25,13)
+splineVertex(25,13)
   endShape() 
 pop()
 
