@@ -1,3 +1,4 @@
+let y = 128;
 function setup() {
   let canvas = createCanvas(512, 512);
   canvas.parent('div-sketch');
