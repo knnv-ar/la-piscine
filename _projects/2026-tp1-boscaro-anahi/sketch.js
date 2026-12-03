@@ -138,7 +138,7 @@ for (let i = -3; i <= 2; i += 0.3) {
   curveVertex(50, 135);
   curveVertex(210, 165+sin(frameCount * 0.05+0.5) *15);
   curveVertex(360, 140+cos(frameCount * 0.05+0.5) *10);
-  curveVertex(450, 140)+sin(frameCount * 0.05+0.5) *15;
+  curveVertex(450, 140 + sin(frameCount * 0.05+0.5) *15);
   curveVertex(550, 73+cos(frameCount * 0.03+0.5)*9);
 
   curveVertex(500, 160+sin(frameCount * 0.05+0.5) *15);
@@ -167,7 +167,7 @@ for (let i = -3; i <= 2; i += 0.33) {
   curveVertex(50, 135);
   curveVertex(210, 165+cos(frameCount * 0.05+0.5) *15);
   curveVertex(360, 140+sin(frameCount * 0.05+0.5) *10);
-  curveVertex(450, 140)+cos(frameCount * 0.05+0.5) *15;
+  curveVertex(450, 140 + cos(frameCount * 0.05+0.5) *15);
   curveVertex(550, 73+sin(frameCount * 0.03+0.5)*9);
 
   curveVertex(500, 160+cos(frameCount * 0.05+0.5) *15);
@@ -383,7 +383,7 @@ rect(311,86,54,43)
 // HOSTILIDAD ================
   
 strokeWeight (0.3) 
-stroke (256)
+stroke (255)
 
 //SOL
 push()
